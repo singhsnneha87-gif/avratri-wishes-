@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>शुभ नवरात्रि शुभकामनाएँ</title>
+  <style>
+    body {
+      background: #fef9e7;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+      touch-action: manipulation; /* Zoom disable */
+    }
+    .card {
+      background: #fff8dc;
+      border-radius: 15px;
+      padding: 20px;
+      margin: auto;
+      max-width: 450px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    img { width: 100%; border-radius: 15px; }
+    .inputBox { margin: 15px 0; }
+    .inputBox input {
+      width: 90%; padding: 8px; font-size: 14px; border-radius: 6px; border: 1px solid #ccc; outline: none;
+    }
+    .btn { padding: 8px 12px; border: none; border-radius: 6px; color: white; font-size: 14px; cursor: pointer; min-width: 100px; }
+    .likeBtn { background: #ff4757; } .likeBtn:hover { background: #e84118; }
+    .commentBtn { background: #ffa502; } .commentBtn:hover { background: #e67e22; }
+    .shareBtn { background: #25d366; width: 100%; margin-top: 15px; padding: 12px; font-size: 16px; } .shareBtn:hover { background: #1ebd5a; }
+    .btnBox { display: flex; justify-content: space-between; margin-top: 10px; }
+    .history { margin-top: 20px; background: #fafafa; padding: 10px; border-radius: 10px; text-align: left; max-height: 200px; overflow-y: auto; }
+    .history h3 { margin-top: 0; }
+    .views { margin-top: 10px; font-size: 14px; font-weight: bold; background: #000; color: #fff; padding: 5px 10px; border-radius: 6px; display: inline-block; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <img src="Durga.gif" alt="Durga Maa">
+    <h2>🌸 शुभ नवरात्रि 🌸</h2>
+    <p id="wishMessage">
+      आपको और आपके परिवार को ढेर सारी शुभकामनाएँ! <br>
+      🙏 10 लोगों को भेजो बेटा, आपकी कसम 🙏
+    </p>
+
+    <!-- Name Box -->
+    <div class="inputBox">
+      <input type="text" id="senderName" placeholder="अपना नाम लिखें">
+    </div>
+
+    <!-- Buttons Row (Like + Comment) -->
+    <div class="btnBox">
+      <button class="btn likeBtn" onclick="likePost()">
+        👍 Like (<span id="likeCount">800K</span>)
+      </button>
+      <button class="btn commentBtn" onclick="addComment()">
+        💬 Comment (<span id="commentCount">250K</span>)
+      </button>
+    </div>
+
+    <!-- Views Count (Black Box) -->
+    <div class="views">
+      👀 Views: <span id="viewCount">5M</span>
+    </div>
+
+    <!-- Share Button (Big, Separate) -->
+    <button class="btn shareBtn" onclick="shareOnWhatsApp()">
+      📤 WhatsApp पर शेयर करो (<span id="shareCount">6.9M</span>)
+    </button>
+
+    <!-- History Section -->
+    <div class="history" id="historyBox">
+      <h3>📜 एक्टिविटी हिस्ट्री</h3>
+      <ul id="historyList"></ul>
+    </div>
+  </div>
+
+  <script>
+    let likeCount = 800000;
+    let commentCount = 250000;
+    let viewCount = 5000000;
+    let shareCount = 6900000;
+
+    function formatNumber(num) {
+      if (num >= 1000000) {
+        return (num / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
+      } else if (num >= 1000) {
+        return Math.floor(num / 1000) + "K";
+      }
+      return num;
+    }
+
+    function updateCounts() {
+      document.getElementById("likeCount").textContent = formatNumber(likeCount);
+      document.getElementById("viewCount").textContent = formatNumber(viewCount);
+      document.getElementById("shareCount").textContent = formatNumber(shareCount);
+      document.getElementById("commentCount").textContent = formatNumber(commentCount);
+    }
+
+    function likePost() {
+      likeCount++;
+      updateCounts();
+      addToHistory("👍 किसी ने Like किया");
+    }
+
+    function addComment() {
+      const userComment = prompt("अपना कमेंट लिखें:");
+      if (userComment && userComment.trim() !== "") {
+        commentCount++;
+        updateCounts();
+        addToHistory("💬 कमेंट: " + userComment);
+      }
+    }
+
+    function shareOnWhatsApp() {
+      const name = document.getElementById("senderName").value || "आपका मित्र";
+      const shareText = `🌟 ${name} की ओर से आपको नवरात्रि की हार्दिक शुभकामनाएँ! 🌟\n🙏 10 लोगों को भेजो बेटा, आपकी कसम 🙏\nhttps://your-website-link.com`;
+      let url = "whatsapp://send?text=" + encodeURIComponent(shareText);
+      window.location.href = url;
+
+      shareCount++;
+      updateCounts();
+      addToHistory(`${name} ने WhatsApp पर शेयर किया`);
+    }
+
+    function addToHistory(text) {
+      const historyList = document.getElementById("historyList");
+      const li = document.createElement("li");
+      const now = new Date().toLocaleString();
+      li.textContent = `${text} — ${now}`;
+      historyList.appendChild(li);
+    }
+
+    window.onload = function() {
+      updateCounts();
+    };
+  </script>
+
+  <!-- आपका Ad Code -->
+  <script type="text/javascript">
+    atOptions = {
+      'key' : '02b57518666d0a04a73b86bf40196021',
+      'format' : 'iframe',
+      'height' : 60,
+      'width' : 468,
+      'params' : {}
+    };
+  </script>
+  <script type="text/javascript" src="//www.highperformanceformat.com/02b57518666d0a04a73b86bf40196021/invoke.js"></script>
+
+</body>
+</html>
